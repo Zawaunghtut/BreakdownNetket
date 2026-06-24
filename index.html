@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဆရာဇော်၏ (၃၆ × ၁၂) ဗေဒင်ပရိယာယ်နှင့် ယတြာစနစ် (Breakdown Method)</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --border-color: #334155;
+            --success-color: #34d399;
+            --warning-color: #fbbf24;
+            --final-box-bg: #0b1329;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 2rem 1rem 4rem 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tabs System */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border-color: var(--accent-color);
+        }
+
+        .tab-content {
+            display: none;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 1.2rem;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .pariyal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .pariyal-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .pariyal-card h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Engine Section */
+        .synthesis-section {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .synthesis-title {
+            font-size: 1.3rem;
+            color: var(--warning-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .selectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .select-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .select-group label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .select-group select {
+            padding: 0.75rem;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Result Zones */
+        .result-container {
+            background-color: #0b0f19;
+            border-left: 4px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .result-header {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .breakdown-step {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 0.5rem;
+        }
+
+        .step-num {
+            color: var(--warning-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .final-prediction-box {
+            background-color: var(--final-box-bg);
+            border: 1px solid var(--success-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .final-title {
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .remedy-box {
+            background-color: #1c1917;
+            border: 1px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .remedy-title {
+            color: var(--warning-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ဆရာဇော်၏ (၃၆ × ၁၂) ဗေဒင်ပရိယာယ်နှင့် ယတြာစနစ်</h1>
+        <p>ဂြိုဟ်၊ ရာသီ၊ လဂ်အလိုက်ဘာဝ နှင့် နက္ခတ်ခွဲများအားလုံးကို အခြေခံသင်ယူသူ (Beginners) များအတွက် စနစ်တကျ ပေါင်းစပ်အဟောထုတ်ခြင်း</p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="openTab(event, 'planetTab')">ဂြိုဟ်ပရိယာယ်</button>
+        <button class="tab-btn" onclick="openTab(event, 'signTab')">ရာသီပရိယာယ်</button>
+        <button class="tab-btn" onclick="openTab(event, 'houseTab')">ဘာဝပရိယာယ်</button>
+    </div>
+
+    <div id="planetTab" class="tab-content active">
+        <input type="text" class="search-box" placeholder="ဂြိုဟ်ပရိယာယ် ရှာဖွေရန်..." oninput="filterGrid('planetGrid', this.value)">
+        <div class="pariyal-grid" id="planetGrid"></div>
+    </div>
+
+    <div id="signTab" class="tab-content">
+        <input type="text" class="search-box" placeholder="ရာသီပရိယာယ် ရှာဖွေရန်..." oninput="filterGrid('signGrid', this.value)">
+        <div class="pariyal-grid" id="signGrid"></div>
+    </div>
+
+    <div id="houseTab" class="tab-content">
+        <input type="text" class="search-box" placeholder="ဘာဝပရိယာယ် ရှာဖွေရန်..." oninput="filterGrid('houseGrid', this.value)">
+        <div class="pariyal-grid" id="houseGrid"></div>
+    </div>
+
+    <div class="synthesis-section">
+        <div class="synthesis-title">🛠 (၃၆ × ၁၂) ဂြိုဟ်၊ ရာသီ၊ ဘာဝ နှင့် နက္ခတ်ခွဲ ပေါင်းစပ်အဟောထုတ်စနစ်</div>
+        
+        <div class="selectors-grid">
+            <div class="select-group">
+                <label>လဂ်ရွေးချယ်ရန် (လဂ်အလိုက်ဘာဝပြောင်းလဲမှု)</label>
+                <select id="ascendantSelect" onchange="generateCombination()"></select>
+            </div>
+            <div class="select-group">
+                <label>ရာသီကွင်းပြင်</label>
+                <select id="signSelect" onchange="generateCombination()"></select>
+            </div>
+            <div class="select-group">
+                <label>ဂြိုဟ်စွမ်းအင်</label>
+                <select id="planetSelect" onchange="generateCombination()"></select>
+            </div>
+            <div class="select-group">
+                <label>နက္ခတ်ခွဲသခင် (၂၇ လုံးစနစ်)</label>
+                <select id="nakshatraSelect" onchange="generateCombination()"></select>
+            </div>
+        </div>
+
+        <div class="result-container">
+            <div class="result-header">🔍 Breakdown Method အဆင့်ဆင့် ဆန်းစစ်ချက် -</div>
+            <div id="breakdownOutput"></div>
+        </div>
+
+        <div class="final-prediction-box">
+            <div class="final-title">✨ နောက်ဆုံးအဆင့် ပေါင်းစပ်ဓာတ်ပြုချက် အဟော (Final Prediction)</div>
+            <div id="finalPredictionOutput" class="final-text"></div>
+        </div>
+
+        <div class="remedy-box">
+            <div class="remedy-title">🕉 ဓာတ်မြှုပ်ဓာတ်ဆင် ထိရောက်သော ယတြာ (Remedy)</div>
+            <div id="remedyOutput" class="final-text"></div>
+        </div>
+    </div>
+
+    <footer>
+        Copyrighted by Saya Zaw တီထွင် ဖန်တီးသည်။
+    </footer>
+</div>
+
+<script>
+    const ascendants = [
+        "မိဿလဂ် ဇာတာရှင်", "ပြိဿလဂ် ဇာတာရှင်", "မေထုန်လဂ် ဇာတာရှင်", "ကရကဋ်လဂ် ဇာတာရှင်",
+        "သိဟ်လဂ် ဇာတာရှင်", "ကန်လဂ် ဇာတာရှင်", "တူလဂ် ဇာတာရှင်", "ဗြိစ္ဆာလဂ် ဇာတာရှင်",
+        "ဓနုလဂ် ဇာတာရှင်", "မကာရလဂ် ဇာတာရှင်", "ကုံလဂ် ဇာတာရှင်", "မိန်လဂ် ဇာတာရှင်"
+    ];
+
+    const planets = [
+        { name: "တနင်္ဂနွေ (၁နွေ)", desc: "အလင်း၊ အာဏာ၊ အသက်ဇီဝ၊ ဖခင်၊ ဖြောင့်မတ်ခြင်း၊ ခေါင်းဆောင်မှု။", core: "ဦးဆောင်မှုနှင့် အရှိန်အဝါမြင့်မားသော" },
+        { name: "တနင်္လာ (၂င်္လာ)", desc: "စိတ်ခံစားမှု၊ မတည်ငြိမ်မှု၊ မိခင်၊ ရေဓာတ်၊ အစားအသောက်၊ နူးညံ့ပျော့ပျောင်းခြင်း။", core: "စိတ်လှုပ်ရှားပြောင်းလဲလွယ်ပြီး အစားအသောက်/မိသားစုကို မက်မောသော" },
+        { name: "အင်္ဂါ (၃င်္ဂါ)", desc: "ခွန်အား၊ သတ္တိ၊ သွေး၊ လက်နက်၊ စစ်ဘက်၊ ပေါက်ကွဲခြင်း၊ ညီအစ်ကိုမောင်နှမ၊ သိပ္ပံ။", core: "ရဲဝံ့စွန့်စားတတ်ပြီး ခွန်အားနှင့် စစ်ဘက်/သိပ္ပံပိုင်း အကျိုးပေးသော" },
+        { name: "ဗုဒ္ဓဟူး (၄ဟူး)", desc: "အသိဉာဏ်၊ စာပေ၊ ကူးသန်းရောင်းဝယ်ရေး၊ ဟောပြောခြင်း၊ မျက်လှည့်၊ နုပျိုခြင်း။", core: "အသိဉာဏ်ထက်မြက်ပြီး စာပေ၊ စကားပြောနှင့် ကူးသန်းရောင်းဝယ်ရေးတွင် လိမ္မာပါးနပ်သော" },
+        { name: "ကြာသပတေး (၅တေး)", desc: "မြင့်မြတ်ခြင်း၊ ဉာဏ်ပညာကြီးမားခြင်း၊ သာသနာ၊ နက္ခတ္တ၊ ရွှေငွေ၊ ကံကောင်းခြင်း။", core: "မြင့်မြတ်တည်ကြည်ပြီး ဉာဏ်ပညာကြီးမားကာ ဘာသာသာသနာနှင့် နက္ခတ်ပညာတတ်ကျွမ်းသော" },
+        { name: "သောကြာ (၆ကြာ)", desc: "အလှအပ၊ သုခ၊ ယာဉ်ရထား၊ ကာမဂုဏ်၊ အိမ်ထောင်ဖက်၊ အနုပညာ၊ ပေါင်းသင်းဆက်ဆံရေး။", core: "အလှအပ၊ ယာဉ်ရထားနှင့် စည်းစိမ်ချမ်းသာကို နှစ်သက်ပြီး လူမှုဆက်ဆံရေးကောင်းမွန်သော" },
+        { name: "စနေ (၇နွေ)", desc: "စည်းကမ်း၊ အလုပ်ကြမ်း၊ အောက်ခြေလူတန်းစား၊ သံယောဇဉ်ကင်းခြင်း၊ နှောင့်နှေးခြင်း、 အမွေ။", core: "ဇွဲဝီရိယကြီးမားပြီး ဖြောင့်မတ်သော်လည်း ဘဝလုပ်ငန်းများတွင် နှောင့်နှေးကြန့်ကြာမှုများတတ်သော" },
+        { name: "ရာဟု (၈း)", desc: "ကြမ်းတမ်းခြင်း၊ ဒုစရိုက်、 လေရောဂါ၊ ကိလေသာရမ္မက်၊ လျှို့ဝှက်ချက်၊ အပေါ်စီးနေခြင်း။", core: "ကြမ်းတမ်းသောစရိုက်ရှိပြီး ကိလေသာစိတ်အားများကာ လျှို့ဝှက်ချက်နှင့် ဒုစရိုက်ကို အားပေးတတ်သော" },
+        { name: "ကိတ် (၉း)", desc: "ဂန္ဘီရ၊ လျှို့ဝှက်ဆန်းကြယ်မှု၊ ဒဏ်ရာအမာရွတ်၊ စိတ်ကူးဉာဏ်၊ အစွန်းရောက်ခြင်း။", core: "တည်ကြည်သောအမူအရာရှိပြီး လျှို့ဝှက်ဆန်းကြယ်သော ဂန္ဘီရအတတ်ပညာရပ်များကို စိတ်ဝင်စားသော" }
+    ];
+
+    const signs = [
+        { name: "မိဿရာသီ", desc: "အတိုက်အခံ၊ အစပြုခြင်း၊ ခေါင်းပိုင်း၊ မီးဓာတ်၊ စွမ်းအင်ထက်သန်သောကွင်းပြင်။", context: "အတိုက်အခံ ပြိုင်ဆိုင်မှုပြင်းထန်ပြီး အမြဲတစေ ထက်သန်လှုပ်ရှားနေမည့် နယ်ပယ်ပတ်ဝန်းကျင်၌", houseMapping: [1, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2] },
+        { name: "ပြိဿရာသီ", desc: "ငွေကြေး၊ တည်ငြိမ်ခြင်း၊ လည်ပင်း၊ ပထဝီမြေဓာတ်၊ စည်းစိမ်ခံစားမှုဇုန်။", context: "ငွေကြေးဥစ္စာပစ္စည်း စုဆောင်းမှုနှင့် စည်းစိမ်ခံစားမှုများကို ဦးတည်စေမည့် တည်ငြိမ်သော ပတ်ဝန်းကျင်၌", houseMapping: [2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] },
+        { name: "မေထုန်ရာသီ", desc: "ဆက်သွယ်ရေး၊ နှစ်ခွသဘာဝ၊ လက်မောင်း၊ ဝါယောလေဓာတ်၊ စာပေအနုပညာ။", context: "စာပေအနုပညာ၊ ဟာသနှင့် အချစ်ရေးကဏ္ဍများတွင် ပရိယာယ်များပြားကာ ဆက်သွယ်ပြောဆိုရမည့် ပတ်ဝန်းကျင်၌", houseMapping: [3, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5, 4] },
+        { name: "ကရကဋ်ရာသီ", desc: "နှလုံးသား၊ မိခင်၊ ရင်ဘတ်၊ အာပေါရေဓာတ်၊ သိမ်မွေ့အေးချမ်းသောကွင်းပြင်။", context: "နှလုံးသားရေးရာ သိမ်မွေ့နူးညံ့ပြီး မိခင် (သို့မဟုတ်) ရေလုပ်ငန်းများ လွှမ်းမိုးမည့် အေးချမ်းသော ပတ်ဝန်းကျင်၌", houseMapping: [4, 3, 2, 1, 12, 11, 10, 9, 8, 7, 6, 5] },
+        { name: "သိဟ်ရာသီ", desc: "ဩဇာအာဏာ၊ ဝမ်းဗိုက်၊ တောတောင်၊ မီးဓာတ်၊ ထင်ရှားကျော်ကြားခြင်းဇုန်။", context: "ဩဇာအာဏာ ကြီးမားပြီး အထက်လူကြီးများ၏ မြတ်နိုးခြင်းကို ခံရမည့် ထင်ရှားကျော်ကြားသော ပတ်ဝန်းကျင်၌", houseMapping: [5, 4, 3, 2, 1, 12, 11, 10, 9, 8, 7, 6] },
+        { name: "ကန်ရာသီ", desc: "စစ်ဆေးခြင်း၊ ခါးပိုင်း၊ ပညာ၊ ပထဝီမြေဓာတ်၊ စေ့စပ်သေချာသောကွင်းပြင်။", context: "အတတ်ပညာရပ်များကို အနုစိတ် စေ့စပ်သေချာစွာ စစ်ဆေးလုပ်ကိုင်ရမည့် ပတ်ဝန်းကျင်၌", houseMapping: [6, 5, 4, 3, 2, 1, 12, 11, 10, 9, 8, 7] },
+        { name: "တူရာသီ", desc: "မျှတခြင်း၊ ဆက်ဆံရေး၊ ဆီးစပ်၊ ဝါယောလေဓာတ်၊ စီးပွားဖက်ကဏ္ဍ။", context: "လူမှုရေး မျှတစွာ ပေါင်းသင်းဆက်ဆံပြီး စပ်တူအစုစပ်လုပ်ငန်းများ အလေးထားရမည့် ပတ်ဝန်းကျင်၌", houseMapping: [7, 6, 5, 4, 3, 2, 1, 12, 11, 10, 9, 8] },
+        { name: "ဗြိစ္ဆာရာသီ", desc: "လျှို့ဝှက်ခြင်း၊ အသွင်ပြောင်းခြင်း၊ လျှို့ဝှက်အင်္ဂါ၊ အာပေါရေဓာတ်၊ စွန့်စားမှု။", context: "လျှို့ဝှက်ဆန်းကြယ်ပြီး ဘဝကို စွန့်စားပြောင်းလဲလုပ်ကိုင်ရမည့် လျှို့ဝှက်သော ပတ်ဝန်းကျင်၌", houseMapping: [8, 7, 6, 5, 4, 3, 2, 1, 12, 11, 10, 9] },
+        { name: "ဓနုရာသီ", desc: "ပန်းတိုင်၊ အဆင့်မြင့်ပညာ၊ ပေါင်၊ မီးဓာတ်၊ လမ်းညွှန်ပြသခြင်းကွင်းပြင်။", context: "အဆင့်မြင့်ပညာရပ်များနှင့် ဘဝရည်မှန်းချက် ပန်းတိုင်များဆီသို့ လမ်းညွှန်ပြသပေးမည့် ပတ်ဝန်းကျင်၌", houseMapping: [9, 8, 7, 6, 5, 4, 3, 2, 1, 12, 11, 10] },
+        { name: "မကာရရာသီ", desc: "လုပ်ငန်း၊ ရုန်းကန်မှု、 ဒူး၊ ပထဝီမြေဓာတ်၊ တာဝန်စိုးမိုးရာကွင်းပြင်။", context: "ဘဝရပ်တည်ရေးအတွက် ပင်ပန်းစွာ ရုန်းကန်လှုပ်ရှားပြီး လုပ်ငန်းတာဝန်များ ထမ်းဆောင်ရမည့် ပတ်ဝန်းကျင်၌", houseMapping: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 12, 11] },
+        { name: "ကုံရာသီ", desc: "လူထု၊ အကျိုးအမြတ်၊ ခြေသလုံး၊ ဝါယောလေဓာတ်၊ ဆန္ဒပြည့်ဝရာဇုန်။", context: "လူထုအကျိုးပြုလုပ်ငန်းများနှင့် အမြတ်အစွန်းများစွာ ထွက်ပေါ်စေမည့် ဝင်ငွေတိုးပွားရာ ပတ်ဝန်းကျင်၌", houseMapping: [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 12] },
+        { name: "မိန်ရာသီ", desc: "လွတ်မြောက်ခြင်း၊ လျှို့ဝှက်ချက်၊ ခြေဖဝါး၊ အာပေါရေဓာတ်၊ ဆိတ်ငြိမ်ရာကွင်းပြင်။", context: "လောကီရေးရာများမှ လွတ်မြောက်လိုပြီး လျှို့ဝှက်ဆိတ်ငြိမ်သော အရပ်ဒေသများသို့ သွားလာရမည့် ပတ်ဝန်းကျင်၌", houseMapping: [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1] }
+    ];
+
+    const housesInfo = {
+        1: { name: "၁ တန့် (တနုဘာဝ)", desc: "ဇာတာရှင်ကိုယ်တိုင်၊ စရိုက်၊ ရုပ်ခန္ဓာအခံ၊ ဘဝလမ်းကြောင်းအစ။", outcome: "ဇာတာရှင်ကိုယ်တိုင်၏ အရည်အချင်းအခံ၊ စရိုက်နှင့် ဘဝဖြစ်တည်မှုကို ထင်ထင်ရှားရှား ပုံဖော်ပေးပါလိမ့်မည်။" },
+        2: { name: "၂ တန့် (ကဠုမ္ပဘာဝ)", desc: "ငွေကြေး၊ ဓနဥစ္စာ၊ ဝင်လမ်း၊ နှုတ်မြွက်စကား၊ မိသားစုအသိုက်အဝန်း။", outcome: "ငွေကြေးဝင်လမ်း၊ နှုတ်မြွက်စကား လိမ္မာပါးနပ်မှုနှင့် မိသားစုစီးပွားရေးအခြေအနေကို ဆုံးဖြတ်ပေးပါလိမ့်မည်။" },
+        3: { name: "၃ တန့် (သဟာဇဘာဝ)", desc: "ညီအစ်ကိုမောင်နှမငယ်၊ မိတ်ဆွေ၊ ဆက်သွယ်ရေး၊ အားထုတ်မှု၊ ခရီးတို။", outcome: "ကိုယ်ပိုင်အားထုတ်မှု၊ အနုပညာ၊ ဆက်သွယ်ရေးနှင့် ညီအစ်ကိုမောင်နှမများအပေါ် တိုက်ရိုက်သက်ရောက်စေပါလိမ့်မည်။" },
+        4: { name: "၄ တန့် (ဗန္ဓုဘာဝ)", desc: "မိခင်၊ အိုးအိမ်၊ မော်တော်ယာဉ်၊ အခြေခံပညာ၊ စိတ်အေးချမ်းမှုသုခ။", outcome: "မိခင်၏ကျန်းမာရေး၊ စာပေပညာနှံ့စပ်မှုနှင့် အိုးအိမ်၊ မော်တော်ယာဉ် စည်းစိမ်ပိုင်ဆိုင်ခွင့်များအပေါ် ဖြစ်ထွန်းစေပါလိမ့်မည်။" },
+        5: { name: "၅ တန့် (ပုတ္တရဘာဝ)", desc: "သားသမီး၊ ကံကောင်းခြင်း၊ ဉာဏ်ပညာ၊ ထိုးထွင်းဉာဏ်၊ အချစ်ရေး။", outcome: "ထိုးထွင်းဉာဏ်ပညာ ဖွံ့ဖြိုးခြင်း၊ ဘာသာရေးလိုက်စားခြင်းနှင့် သားကောင်းသမီးကောင်း ရရှိရေးအပေါ် ကောင်းကျိုးပြုပါလိမ့်မည်။" },
+        6: { name: "၆ တန့် (အာရီဘာဝ)", desc: "ရန်သူ၊ အကြွေး၊ အနာရောဂါ၊ အမှုအခင်း၊ အတိုက်အခံ၊ အလုပ်ကြမ်း။", outcome: "အကြွေးပတ်လည်ဝိုင်းခြင်း၊ နာတာရှည်ရောဂါရခြင်း (သို့မဟုတ်) စစ်ဘက်/ရဲဘက်တွင် အာဏာရှိသောရာထူးများ ရရှိတတ်သည်။" },
+        7: { name: "၇ တန့် (ပထဏီဘာဝ)", desc: "အိမ်ထောင်ဖက်၊ စီးပွားဖက်၊ အများပြည်သူ၊ ဆန့်ကျင်ဘက်အရပ်။", outcome: "အိမ်ထောင်ရေးကံကြမ္မာ၊ အိမ်ထောင်ဖက်၏ စရိုက်လက္ခဏာနှင့် အများပြည်သူကြား ဆက်ဆံရေးအပေါ် လွှမ်းမိုးပါလိမ့်မည်။" },
+        8: { name: "၈ တန့် (မရဏဘာဝ)", desc: "အသက်တမ်း、 သေဆုံးခြင်း၊ နာတာရှည်ရောဂါ၊ အပြောင်းအလဲ၊ မမျှော်လင့်သောအမွေ။", outcome: "ဘဝ၏ရုတ်တရက် အပြောင်းအလဲများ၊ ကျန်းမာရေးဘေးဥပါဒ် (သို့မဟုတ်) မမျှော်လင့်သော အမွေအနှစ်ရရှိခြင်းတို့ ဖြစ်စေတတ်သည်။" },
+        9: { name: "၉ တန့် (သုဘဘာဝ)", desc: "ကုသိုလ်ကံ၊ ဖခင်၊ ဘာသာရေး၊ တရားဓမ္မ、 အဆင့်မြင့်ပညာ၊ ရပ်ဝေးခရီး။", outcome: "ကုသိုလ်ကံထူးခြင်း၊ ဖခင်၏စောင်မမှုကို ရရှိခြင်းနှင့် ဘာသာရေး၊ တရားဓမ္မကို မြတ်နိုးကိုိုင်းရှိုင်းလာစေပါလိမ့်မည်။" },
+        10: { name: "၁၀ တန့် (ကမ္မဘာဝ)", desc: "အသက်မွေးဝမ်းကျောင်းလုပ်ငန်း၊ ရာထူး၊ အာဏာ၊ လောကီအောင်မြင်မှုအဆင့်။", outcome: "အသက်မွေးဝမ်းကျောင်းလုပ်ငန်း အလွန်အောင်မြင်ခြင်း၊ ရာထူးအာဏာရရှိခြင်းနှင့် ဘဝတိုးတက်မှုအရှိန်ကို ပုံဖော်ပေးပါလိမ့်မည်။" },
+        11: { name: "၁၁ တန့် (လာဘဘာဝ)", desc: "အမြတ်အစွန်း၊ အောင်မြင်မှုအစုအပုံ၊ ဝင်ငွေတိုးခြင်း၊ အစ်ကိုကြီးအစ်မကြီး။", outcome: "ဘဝတွင် ဝင်ငွေအဆက်မပြတ် တိုးပွားခြင်း၊ လာဘ်လာဘရလွယ်ခြင်းနှင့် မိတ်ဆွေကောင်းများ၏ အကူအညီရရှိမှုကို ဖြစ်စေပါလိမ့်မည်။" },
+        12: { name: "၁၂ တန့် (ဗျာယဘာဝ)", desc: "ကုန်ကျစရိတ်၊ ဆုံးရှုံးခြင်း၊ အချုပ်အနှောင်၊ လျှို့ဝှက်ချက်၊ ပြည်ပအရပ်။", outcome: "ငွေကြေးဆုံးရှုံးမှုများခြင်း၊ လျှို့ဝှက်ဆန်းကြယ်သော ကိစ္စရပ်များ လုပ်ကိုင်ရခြင်း သို့မဟုတ် အိမ်တွင်းရေး သာယာမှုကင်းခြင်းတို့ ဖြစ်တတ်သည်။" }
+    };
+
+    // နက္ခတ် ၂၇ လုံးစာရင်း အပြည့်အစုံ ( dropdown error ကင်းစေရန် database array ကို ပြုပြင်ထားခြင်း)
+    const nakshatras = [
+        { name: "၁။ အဿဝဏီနက္ခတ် (ကိတ်ပိုင်)", effect: "ဉာဏ်ပညာထက်မြက်ခြင်း၊ လျင်မြန်ဖျတ်လတ်ခြင်းနှင့် နည်းပညာ သို့မဟုတ် ဂန္ဘီရပညာရပ်များတွင် ထိုးထွင်းအောင်မြင်တတ်သော ကောင်းကျိုးကို ပေးပါလိမ့်မည်။", remedy: "အုန်းညွန့် (၃) ညွန့်ကို သန့်ရှင်းသောရေစင်ဖြင့် ဘုရားတွင် ကပ်လှူ၍ သက်စေ့ဂါထာရွတ်ပါ။" },
+        { name: "၂။ ဘရဏီနက္ခတ် (သောကြာပိုင်)", effect: "လောကီစည်းစိမ်နှင့် အလှအပကို မက်မောခြင်း၊ ရုပ်ဝတ္ထုပစ္စည်းများ စုဆောင်းလိုစိတ် ပြင်းထန်ခြင်းနှင့် အနုပညာဖြင့် စီးပွားရှာ အောင်မြင်တတ်သည်။", remedy: "သောကြာနေ့နံနက်တွင် သကြား သို့မဟုတ် နို့ဆွမ်းကို ကလေးသူငယ်များအား ဒါနပြုပါ။" },
+        { name: "၃။ ကတ္တိကာနက္ခတ် (တနင်္ဂနွေပိုင်)", effect: "ပြတ်သားထက်မြက်ခြင်း၊ အာဏာနှင့် ခေါင်းဆောင်မှု အထွတ်အထိပ်ရောက်ခြင်း၊ မင်းစိုးရာဇာပိုင်းတွင် အကြီးအကဲဖြစ်ပြီး ထင်ရှားကျော်ဇောမည့် ကံကို ပေးသည်။", remedy: "တနင်္ဂနွေနေ့ နံနက်တွင် အလင်းတိုင် (ဖယောင်းတိုင်) ကပ်လှူပြီး သစ္စာဆိုဆုတောင်းပါ။" },
+        { name: "၄။ ရောဟိဏီနက္ခတ် (တနင်္လာပိုင်)", effect: "ရုပ်အဆင်းလှပတင့်တယ်ခြင်း၊ စကားအပြောအဆို ယဉ်ကျေးရည်မွန်ခြင်းနှင့် ကောင်းမွန်သောအစာအာဟာရ၊ ယာဉ်ရထားများစွာ ပိုင်ဆိုင်ရတတ်သည်။", remedy: "စန္ဒကူးနံ့သာရည်ဖြင့် ဘုရားဆင်းတုတော်ကို ရေသပ္ပါယ်ပူဇော်ပါ။" },
+        { name: "၅။ မိဂသီနက္ခတ် (အင်္ဂါပိုင်)", effect: "ခွန်အားစိုက်ထုတ်လုပ်ကိုင်တတ်ခြင်း၊ ဇွဲလုံ့လရှိရှိနှင့် ကြိုးစားတတ်ခြင်း၊ ရဲစွမ်းသတ္တိရှိပြီး မြေယာနှင့်ပတ်သက်၍ ကြွယ်ဝတတ်သည်။", remedy: "အင်္ဂါနေ့တွင် သံဃာတော်များကို ဆွမ်းဆန်စိမ်းလောင်းလှူ၍ ကူညီဒါနပြုပါ။" },
+        { name: "၆။ အဒြနက္ခတ် (ရာဟုပိုင်)", effect: "အနုပညာ၊ ဟာသနှင့် ကဗျာလင်္ကာ သီကုံးခြင်း၌ ထူးချွန်ခြင်း၊ ဆန့်ကျင်ဘက်လိင်ကို ဆွဲဆောင်အားကောင်းပြီး ညဉ့်ပိုင်းတွင် အသိဉာဏ်ပိုပွင့်တတ်သည်။", remedy: "သောက်ရေသန့် (၁၂) ဗူးကို သာသနာ့နယ်မြေ သို့မဟုတ် ဘုရားကျောင်းကန်များတွင် လှူဒါန်းပါ။" },
+        { name: "၇။ ပုဏ္ဏဖုသျှနက္ခတ် (ကြာသပတေးပိုင်)", effect: "မြင့်မြတ်တည်ကြည်ပြီး ဉာဏ်ပညာကြီးမားခြင်း၊ ဘာသာသာသနာရေးကိစ္စများနှင့် ဆက်နွယ်၍ ထင်ရှားကျော်စောကာ အဆင့်မြင့်ပညာ အောင်မြင်မည်။", remedy: "ကြာသပတေးနေ့တွင် သစ်သီး (၅) မျိုး ဘုရားကပ်လှူပူဇော်ပြီး မေတ္တာပွားပါ။" },
+        { name: "၈။ ဖုသျှနက္ခတ် (စနေပိုင်)", effect: "ယဉ်ကျေးသော စိတ်နှလုံးရှိခြင်း၊ ပညာအမြော်အမြင်ကြီးမားပြီး စာပေကျမ်းဂန်တတ်မြောက်ခြင်း၊ အသက်ကြီးပိုင်းတွင် တရားစစ်တရားမှန် ရရှိခြင်း ဖြစ်စေမည်။", remedy: "စနေနေ့တွင် စာပေကျမ်းဂန် သို့မဟုတ် ဓမ္မစာအုပ်များကို ဒါနပြုလှူဒါန်းပါ။" },
+        { name: "၉။ အဿလိဿနက္ခတ် (ဗုဒ္ဓဟူးပိုင်)", effect: "အသိဉာဏ်ပညာနှင့် ပြည့်စုံကာ နှုတ်မှုရေးရာ ပရိယာယ်ဖြင့် ပြောဆိုတတ်ခြင်း၊ ကူးသန်းရောင်းဝယ်ရေး သို့မဟုတ် ပညာရေးလောကတွင် အထူးအောင်မြင်ခြင်း ဖြစ်မည်။", remedy: "ဗုဒ္ဓဟူးနေ့တွင် ကလေးငယ်များအား စာရေးကိရိယာနှင့် မုန့်ကျွေးဒါနပြုပါ။" },
+        { name: "၁၀။ မာဃနက္ခတ် (ကိတ်ပိုင်)", effect: "တည်ကြည်သောအမူအရာရှိပြီး အောက်သို့ငုံ့၍ စဉ်းစားတတ်ခြင်း၊ အထက်လူကြီးတို့ ချစ်ခင်မြတ်နိုးခြင်းခံရကာ ဥစ္စာရှိခြင်း ကြုံရတတ်သည်။", remedy: "ကိတ်ဓာတ်ငြိမ်းရန် သက်စေ့ ဘုရားထီးတော် သို့မဟုတ် တံခွန်စိုက်လှူပါ။" },
+        { name: "၁၁။ ပြုဗ္ဗာဖရဂုဏီနက္ခတ် (သောကြာပိုင်)", effect: "အပြောအဆိုချိုသာခြင်း၊ အနုပညာဝါသနာပါခြင်းနှင့် လောကီစည်းစိမ်ချမ်းသာများကို သာယာပျော်စူးလိုစိတ် ရှိတတ်သည်။", remedy: "သောကြာနေ့တွင် ဆီမီး (၆) တိုင် ထွန်းညှိပူဇော်ပြီး ဆုတောင်းပါ။" },
+        { name: "၁၂။ ဥတ္တရာဖရဂုဏီနက္ခတ် (တနင်္ဂနွေပိုင်)", effect: "မိတ်ဆွေအသိုင်းအဝန်းကောင်းရခြင်း၊ လူချစ်လူခင်ပေါများခြင်းနှင့် မိမိခွန်အားဖြင့် ဘဝကို အောင်မြင်အောင် တည်ဆောက်နိုင်မည်။", remedy: "တနင်္ဂနွေနေ့တွင် နေမင်းဂါထာကို သက်စေ့ရွတ်ဖတ်ပူဇော်ပါ။" },
+        { name: "၁၃။ ဟဿတနက္ခတ် (တနင်္လာပိုင်)", effect: "လက်မှုပညာ သို့မဟုတ် အတတ်ပညာရပ်များတွင် ထူးချွန်ခြင်း၊ လိမ္မာပါးနပ်ခြင်းနှင့် စီးပွားရေးလုပ်ငန်းများ၌ အဆင်ပြေလွယ်ခြင်းကို ဖြစ်စေသည်။", remedy: "တနင်္လာနေ့တွင် သက်ကြီးရွယ်အို မိခင်များအား နို့ဆွမ်းကပ်လှူပူဇော်ပါ။" },
+        { name: "၁၄။ စိတြနက္ခတ် (အင်္ဂါပိုင်)", effect: "ဝတ်စားဆင်ယင်မှု လှပခြင်း၊ အနုပညာမျက်စိရှိခြင်းနှင့် ရဲဝံ့ပြတ်သားစွာ လုပ်ကိုင်တတ်သော သတ္တိကို ပေးပါလိမ့်မည်။", remedy: "အင်္ဂါနေ့တွင် သံခဲ သို့မဟုတ် သံချောင်းကို လမ်းခင်းရာတွင် ဒါနပြုလှူဒါန်းပါ။" },
+        { name: "၁၅။ သွာတိနက္ခတ် (ရာဟုပိုင်)", effect: "လွတ်လပ်စွာနေထိုင်လိုခြင်း၊ ကူးသန်းရောင်းဝယ်ရေးတွင် အောင်မြင်ခြင်းနှင့် တရားမျှတမှုကို မြတ်နိုးသောစိတ် ရှိတတ်သည်။", remedy: "ရာဟုသက်စေ့ အုန်းသီးပါသော ကောက်ညှင်းထုပ်ကို ဒါနပြုမုန့်ဝေပေးပါ။" },
+        { name: "၁၆။ ဝိသာခါနက္ခတ် (ကြာသပတေးပိုင်)", effect: "ရည်မှန်းချက်ကြီးမားခြင်း၊ ပြိုင်ဆိုင်မှုများကို အနိုင်ယူလိုခြင်းနှင့် ဘဝနောက်ပိုင်းတွင် အလွန်ချမ်းသာတတ်သော ကံကို ပေးသည်။", remedy: "ကြာသပတေးနေ့တွင် ဆွမ်းတော်ကပ်၍ အောင်သပြေပန်း လှူဒါန်းပူဇော်ပါ။" },
+        { name: "၁၇။ အနုရာဓနက္ခတ် (စနေပိုင်)", effect: "နိုင်ငံရပ်ခြား သို့မဟုတ် ရပ်ဝေးခရီးများဖြင့် အကျိုးပေးခြင်း၊ ခံနိုင်ရည်ရှိခြင်းနှင့် ခေါင်းဆောင်မှု အရည်အချင်း ပေါ်ထွက်စေမည်။", remedy: "စနေနေ့တွင် ဘုရားရင်ပြင်တော်၌ တံမြက်လှည်း သန့်ရှင်းရေးဒါန ပြုလုပ်ပါ။" },
+        { name: "၁၈။ ဇေဋ္ဌနက္ခတ် (ဗုဒ္ဓဟူးပိုင်)", effect: "အမှီအခိုကင်းခြင်း၊ ဩဇာအာဏာရှိခြင်းနှင့် မိမိကိုယ်ကို ယုံကြည်မှုလွန်ကဲ၍ တစ်ခါတစ်ရံ အမှားကြုံတတ်ခြင်းကို သတိပြုရမည်။", remedy: "ဗုဒ္ဓဟူးနေ့တွင် ကျောင်းစာအုပ်နှင့် ကလောင်တံများကို လှူဒါန်းပါ။" },
+        { name: "၁၉။ မူလနက္ခတ် (ကိတ်ပိုင်)", effect: "နက်နဲသော သုတေသနပညာရပ်များတွင် ထူးချွန်ခြင်း၊ ဘဝအပြောင်းအလဲကြီးခြင်းနှင့် စိတ်ဓာတ်ခိုင်မာပြတ်သားမည်။" , remedy: "သက်ကြီးရွယ်အို သံဃာတော်များအား ဆေးဝါးဓာတ်စာများ ကပ်လှူပါ။" },
+        { name: "၂၀။ ပြုဗ္ဗာသဠ်နက္ခတ် (သောကြာပိုင်)", effect: "ဂုဏ်သတင်းကျော်ကြားခြင်း၊ အကြံအစည်အောင်မြင်ခြင်းနှင့် မိတ်ဆွေကောင်း၊ ဆရာကောင်းများ၏ ကူညီမှုကို အစဉ်အမြဲ ရရှိတတ်သည်။", remedy: "သောကြာနေ့တွင် ဘုရား၌ သောက်တော်ရေချမ်း (၆) ခွက် ကပ်လှူပါ။" },
+        { name: "၂၁။ ဥတ္တရာသဠ်နက္ခတ် (တနင်္ဂနွေပိုင်)", effect: "ဖြောင့်မတ်မှန်ကန်ခြင်း၊ ရန်သူကင်းဝေးခြင်းနှင့် အများ၏ အားကိုးယုံကြည်ရသော လူကြီးလူကောင်း ဖြစ်လာတတ်သည်။", remedy: "တနင်္ဂနွေနေ့တွင် အုန်းစိမ်းတစ်လုံး ဘုရား၌ အမွှာခွဲ၍ ကပ်လှူပါ။" },
+        { name: "၂၂။ သရဝဏ်နက္ခတ် (တနင်္လာပိုင်)", effect: "စာပေကျမ်းဂန် တတ်မြောက်ခြင်း၊ ပညာဗဟုသုတအလွန်နှံ့စပ်ခြင်းနှင့် ဘာသာရေး၊ ကုသိုလ်ကံထူးခြင်းများကို ဖြစ်ပေါ်စေသည်။", remedy: "တနင်္လာနေ့တွင် ရေကန် သို့မဟုတ် ငါးလွှတ်ခြင်း ဒါနကုသိုလ် ပြုလုပ်ပါ။" },
+        { name: "၂၃။ ဓနသိဒ္ဓနက္ခတ် (အင်္ဂါပိုင်)", effect: "ရဲစွမ်းသတ္တိရှိခြင်း၊ စစ်ဘက်/ရဲဘက် သို့မဟုတ် အာဏာရှိသော ရာထူးများဖြင့် ကြီးပွားချမ်းသာတတ်သော ကံကို ပေးသည်။", remedy: "အင်္ဂါနေ့တွင် ဘုရားရင်ပြင်၌ ဆီမီးစိုက်ထွန်း၍ ဆုတောင်းသစ္စာဆိုပါ။" },
+        { name: "၂၄။ သတ္တဘိသျှနက္ခတ် (ရာဟုပိုင်)", effect: "လျှို့ဝှက်ဆန်းကြယ်ခြင်း၊ ဆေးဝါးပညာ သို့မဟုတ် လျှို့ဝှက်အတတ်ပညာများ တတ်ကျွမ်းခြင်းနှင့် အကင်းပါးခြင်းတို့ ဖြစ်စေမည်။", remedy: "ဆေးရုံ၊ ဆေးခန်းများတွင် နွမ်းပါးလူနာများအား ဆေးဝါးဒါန ပံ့ပိုးပါ။" },
+        { name: "၂၅။ ပြုဗ္ဗာပုရပိုက်နက္ခတ် (ကြာသပတေးပိုင်)", effect: "စိတ်ဓာတ်ခိုင်မာခြင်း၊ ဘာသာရေးစူးစိုက်မှုရှိခြင်းနှင့် တစ်ခါတစ်ရံ စိုးရိမ်သောကများတတ်သော စရိုက်ရှိတတ်သည်။", remedy: "ကြာသပတေးနေ့တွင် သာသနကံပိုင်မြေ၌ ကံ့ကော်ညွန့် ကပ်လှူပါ။" },
+        { name: "၂၆။ ဥတ္တရာပုရပိုက်နက္ခတ် (စနေပိုင်)", effect: "အပြောအဆိုတည်ငြိမ်ခြင်း၊ အများအပေါ် သနားကြင်နာတတ်ခြင်းနှင့် အိုးအိမ်စည်းစိမ် တည်မြဲကြွယ်ဝတတ်သည်။", remedy: "စနေနေ့တွင် ငှက် သို့မဟုတ် တိရစ္ဆာန်များအား အစာကျွေးဒါနပြုပါ။" },
+        { name: "၂၇။ ရေဝတီနက္ခတ် (ဗုဒ္ဓဟူးပိုင်)", effect: "ယဉ်ကျေးသိမ်မွေ့ခြင်း၊ ခရီးသွားလာခြင်းဖြင့် အောင်မြင်ခြင်းနှင့် အများက ချစ်ခင်နှစ်သက်သော ဂုဏ်သရေရှိသူ ဖြစ်လာတတ်သည်။", remedy: "ဗုဒ္ဓဟူးနေ့တွင် ဘုရားဆင်းတုတော်အား ရေတော်သပ္ပါယ် ပူဇော်ပါ။" }
+    ];
+
+    function populateGrid(gridId, data) {
+        const grid = document.getElementById(gridId);
+        grid.innerHTML = data.map(item => `
+            <div class="pariyal-card">
+                <h4>${item.name}</h4>
+                <p>${item.desc}</p>
+            </div>
+        `).join('');
+    }
+
+    function populateSelect(selectId, data) {
+        const select = document.getElementById(selectId);
+        select.innerHTML = data.map((item, idx) => `<option value="${idx}">${item.name || item}</option>`).join('');
+    }
+
+    function openTab(evt, tabName) {
+        const tabcontents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabcontents.length; i++) { tabcontents[i].style.display = "none"; }
+        const tablinks = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    function filterGrid(gridId, query) {
+        const cards = document.getElementById(gridId).getElementsByClassName('pariyal-card');
+        for (let card of cards) {
+            const text = card.textContent.toLowerCase();
+            card.style.display = text.includes(query.toLowerCase()) ? "block" : "none";
+        }
+    }
+
+    // (၃၆ × ၁၂) စနစ်အား ချိတ်ဆက်၍ Dynamic အဟောထုတ်ပေးသော Function
+    function generateCombination() {
+        const aIdx = document.getElementById('ascendantSelect').value;
+        const sIdx = document.getElementById('signSelect').value;
+        const pIdx = document.getElementById('planetSelect').value;
+        const nIdx = document.getElementById('nakshatraSelect').value;
+
+        const ascName = ascendants[aIdx];
+        const sign = signs[sIdx];
+        const planet = planets[pIdx];
+        const nakshatra = nakshatras[nIdx];
+
+        // လဂ်နှင့် ရာသီတည်နေရာအရ ဘာဝ (House Num) ကို Auto Map ပြုလုပ်ခြင်း
+        const calculatedHouseNum = sign.houseMapping[aIdx];
+        const house = housesInfo[calculatedHouseNum];
+
+        // ၁။ Breakdown Method ဖော်ပြချက်
+        const breakdownOutput = `
+            <div class="breakdown-step"><span class="step-num">Step 1 (မူလစရိုက်ဂြိုဟ်):</span> ဇာတာရှင်ကိုင်စွဲထားသော အခံဓာတ်မှာ <strong>${planet.name}</strong> ၏ စွမ်းအင်ဖြစ်သော [${planet.desc}] ဖြစ်သည်။</div>
+            <div class="breakdown-step"><span class="step-num">Step 2 (ရာသီကွင်းပြင်):</span> ထိုစွမ်းအင်သည် <strong>${sign.name}</strong> [${sign.desc}] ဟူသော ဇာတ်ခုံပတ်ဝန်းကျင်၏ အဟောအရှိန်ကို စုပ်ယူဓာတ်ပြုသည်။</div>
+            <div class="breakdown-step"><span class="step-num">Step 3 (လဂ်အလိုက်ဘာဝခွင်):</span> <strong>${ascName}</strong> အတွက် ၎င်းပေါင်းစပ်မှုသည် ဇာတာခွင်၏ <strong>${house.name}</strong> နေရာသို့ ကျရောက်သွားသဖြင့် [${house.desc}] ကဏ္ဍတွင် အဓိက အသက်ဝင်လှုပ်ရှားမည်ဖြစ်သည်။</div>
+            <div class="breakdown-step"><span class="step-num">Step 4 (နက္ခတ်ခွဲစိုးမိုးမှု):</span> ထို့အပြင် ၎င်းကွက်သည် <strong>${nakshatra.name}</strong> ၏ စိုးမိုးမှုအောက်သို့ ရောက်ရှိသဖြင့် ဟောကွက်၏ ဦးတည်ချက်ကို အနုစိတ်ပြောင်းလဲပုံဖော်ပေးသည်။</div>
+        `;
+        document.getElementById('breakdownOutput').innerHTML = breakdownOutput;
+
+        // ၂။ နောက်ဆုံး ပေါင်းစပ်အဟော (Final Combined Prediction)
+        const finalPredictionText = `
+            <strong>${ascName}</strong> ၏ ဇာတာခွင်ကို ဆန်းစစ်သော် ဇာတာရှင်သည် <strong>${planet.core}</strong> ဗီဇစရိုက်များကို ကိုင်စွဲထားပြီး၊ 
+            ၎င်းစွမ်းအင်များသည် <strong>${sign.context}</strong> တည်ရှိလှုပ်ရှားနေပါလိမ့်မည်။ 
+            ဤဂြိုဟ်နှင့် ရာသီတို့၏ အပြန်အလှန်ဓာတ်ပြုမှုအရှိန်အဟုန်သည် ဘဝ၏ <strong>${house.outcome}</strong> 
+            ထို့အပြင် ဇာတာရှင်၏ မွေးဖွားချိန်နက္ခတ်ခွဲအရှိန်ကြောင့် ဘဝဖြစ်တည်မှုလမ်းကြောင်းတွင် ${nakshatra.effect}
+        `;
+        document.getElementById('finalPredictionOutput').innerHTML = finalPredictionText;
+
+        // ၃။ ထိရောက်သော ယတြာ (Remedy)
+        document.getElementById('remedyOutput').innerHTML = `ဇာတာခွင်ပါ အားနည်းချက်များကို ပြုပြင်ရန်နှင့် ကံပွင့်လမ်းပွင့်စေရန်အတွက် <strong>${nakshatra.remedy}</strong>`;
+    }
+
+    window.onload = function() {
+        populateGrid('planetGrid', planets);
+        populateGrid('signGrid', signs);
+        
+        const housesArray = Object.keys(housesInfo).map(key => ({ name: housesInfo[key].name, desc: housesInfo[key].desc }));
+        populateGrid('houseGrid', housesArray);
+
+        populateSelect('ascendantSelect', ascendants);
+        populateSelect('signSelect', signs);
+        populateSelect('planetSelect', planets);
+        populateSelect('nakshatraSelect', nakshatras);
+
+        // စတင်ချိန်တွင် ပထမဆုံးဒေတာကို Auto တွက်ထုတ်ပေးခြင်း
+        generateCombination();
+    };
+</script>
+
+</body>
+</html>
